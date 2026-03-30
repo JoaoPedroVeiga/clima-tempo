@@ -1,12 +1,15 @@
 services:
-  postgres:
-    container_name: clima-tempo
+  postgres-clima:  # ← Nome único do serviço
+    container_name: clima-tempo-db  # ← Nome único do container
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: backend  # ← Mude aqui
+      POSTGRES_DB: clima-tempo  # Nome do banco
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - clima-tempo-data:/var/lib/postgresql/data  # ← Volume nomeado único
     ports:
-      - "5432:5432"
+      - "5432:5432"  # Pode manter a mesma porta se não rodar simultaneamente
+
+volumes:
+  clima-tempo-data:  # ← Volume específico para este projeto
